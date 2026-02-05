@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pâtes Thon Tomate | Recette Adaptable</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige-light: #FAF7F2;
+            --beige: #F5EFE6;
+            --beige-dark: #E8DFD0;
+            --brown-light: #C4A77D;
+            --brown: #8B7355;
+            --brown-dark: #5C4D3C;
+            --black: #2D2A26;
+            --white: #FFFFFF;
+            --green: #4A7C59;
+            --green-light: #E8F0EA;
+            --red: #C45C4A;
+            --red-light: #FAEAE8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--beige-light);
+            color: var(--black);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .brand {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--brown);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .brand span {
+            font-weight: 600;
+            color: var(--brown-dark);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--brown);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(32px, 8vw, 48px);
+            font-weight: 500;
+            color: var(--brown-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--brown);
+            margin-bottom: 24px;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--brown);
+        }
+
+        .meta-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--brown-light);
+        }
+
+        /* Section commune */
+        section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 20px rgba(93, 77, 60, 0.06);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--brown-dark);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 .icon {
+            width: 32px;
+            height: 32px;
+            background: var(--beige);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h2 svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--brown);
+        }
+
+        /* Contrôles */
+        .controls-grid {
+            display: grid;
+            gap: 28px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .control-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--brown-dark);
+        }
+
+        /* Slider custom avec labels intégrés */
+        .slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .slider-label-left,
+        .slider-label-right {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--brown);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .slider-container {
+            position: relative;
+            flex: 1;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, var(--beige-dark), var(--brown-light));
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            background: var(--white);
+            border: 3px solid var(--brown);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(93, 77, 60, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 14px rgba(93, 77, 60, 0.35);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            background: var(--white);
+            border: 3px solid var(--brown);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(93, 77, 60, 0.25);
+        }
+
+        /* Toggle protéines - 3 options */
+        .protein-toggle {
+            display: flex;
+            gap: 10px;
+        }
+
+        .protein-btn {
+            flex: 1;
+            padding: 16px 12px;
+            border: 2px solid var(--beige-dark);
+            background: var(--white);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--brown);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .protein-btn:hover {
+            border-color: var(--brown-light);
+        }
+
+        .protein-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--white);
+        }
+
+        .protein-btn .emoji {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .protein-btn .label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .protein-btn .desc {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        /* Macros résumé */
+        .macros-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .macro-card {
+            background: var(--beige-light);
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .macro-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .macro-card.highlight-green {
+            background: var(--green-light);
+        }
+
+        .macro-card.highlight-green .macro-value {
+            color: var(--green);
+        }
+
+        .macro-value {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--brown-dark);
+            line-height: 1.2;
+        }
+
+        .macro-unit {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--brown);
+        }
+
+        .macro-label {
+            font-size: 12px;
+            color: var(--brown);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ingrédients */
+        .ingredients-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ingredient-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--beige-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-row:hover {
+            background: var(--beige);
+        }
+
+        .ingredient-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .ingredient-emoji {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ingredient-name {
+            font-weight: 500;
+            color: var(--brown-dark);
+        }
+
+        .ingredient-detail {
+            font-size: 13px;
+            color: var(--brown);
+            margin-top: 2px;
+        }
+
+        .ingredient-quantity {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--brown-dark);
+            text-align: right;
+            min-width: 80px;
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-quantity span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--brown);
+        }
+
+        /* Instructions */
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 18px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--brown-dark);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 6px;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin-bottom: 6px;
+        }
+
+        .step-text {
+            font-size: 15px;
+            color: var(--brown);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .tips {
+            background: var(--beige);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-top: 8px;
+        }
+
+        .tips-title {
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-text {
+            font-size: 14px;
+            color: var(--brown);
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 520px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+
+            section {
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+
+            .macros-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .meta {
+                gap: 20px;
+            }
+
+            .protein-toggle {
+                flex-direction: column;
+            }
+
+            .protein-btn {
+                flex-direction: row;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-align: left;
+                padding: 14px 18px;
+            }
+
+            .protein-btn .emoji {
+                margin-bottom: 0;
+                font-size: 24px;
+            }
+
+            .protein-btn .text-wrap {
+                flex: 1;
+            }
+
+            .slider-label-left,
+            .slider-label-right {
+                font-size: 11px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+
+        .ingredient-quantity, .macro-value {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">Arthur Hénon · <span>AH Coaching</span></div>
+            <span class="tag">Recette adaptable</span>
+            <h1>Pâtes Thon Tomate</h1>
+            <p class="subtitle">5 ingrédients • 10 min • Ultra simple</p>
+            <div class="meta">
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>10 min</span>
+                </div>
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013-1.6 8.25 8.25 0 013.362-2.786z" />
+                    </svg>
+                    <span>Très facile</span>
+                </div>
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                    </svg>
+                    <span>Économique</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Personnalisation -->
+        <section>
+            <h2>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                    </svg>
+                </span>
+                Personnalise ta recette
+            </h2>
+
+            <div class="controls-grid">
+                <!-- Calories - curseur simplifié -->
+                <div class="control-group">
+                    <div class="control-header">
+                        <span class="control-label">Taille de la portion</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <span class="slider-label-left">− kcals</span>
+                        <div class="slider-container">
+                            <input type="range" id="calories-slider" min="350" max="900" step="50" value="550" oninput="updateRecipe()">
+                        </div>
+                        <span class="slider-label-right">+ kcals</span>
+                    </div>
+                </div>
+
+                <!-- Niveau de protéines -->
+                <div class="control-group">
+                    <div class="control-header">
+                        <span class="control-label">Niveau de protéines</span>
+                    </div>
+                    <div class="protein-toggle">
+                        <button class="protein-btn" data-protein="low" onclick="setProteinLevel('low')">
+                            <span class="emoji">🥗</span>
+                            <span class="text-wrap">
+                                <span class="label">Équilibré</span>
+                                <span class="desc">~20% protéines</span>
+                            </span>
+                        </button>
+                        <button class="protein-btn active" data-protein="medium" onclick="setProteinLevel('medium')">
+                            <span class="emoji">💪</span>
+                            <span class="text-wrap">
+                                <span class="label">Protéiné</span>
+                                <span class="desc">~30% protéines</span>
+                            </span>
+                        </button>
+                        <button class="protein-btn" data-protein="high" onclick="setProteinLevel('high')">
+                            <span class="emoji">🏋️</span>
+                            <span class="text-wrap">
+                                <span class="label">Hyper-prot</span>
+                                <span class="desc">~40% protéines</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Macros -->
+            <div class="macros-grid" style="margin-top: 28px;">
+                <div class="macro-card highlight-green">
+                    <div class="macro-value" id="macro-cal">550</div>
+                    <div class="macro-label">Calories</div>
+                </div>
+                <div class="macro-card highlight-green">
+                    <div class="macro-value" id="macro-prot">35<span class="macro-unit">g</span></div>
+                    <div class="macro-label">Protéines</div>
+                </div>
+                <div class="macro-card">
+                    <div class="macro-value" id="macro-carb">65<span class="macro-unit">g</span></div>
+                    <div class="macro-label">Glucides</div>
+                </div>
+                <div class="macro-card">
+                    <div class="macro-value" id="macro-fat">12<span class="macro-unit">g</span></div>
+                    <div class="macro-label">Lipides</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ingrédients -->
+        <section>
+            <h2>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z" />
+                    </svg>
+                </span>
+                Ingrédients
+            </h2>
+
+            <div class="ingredients-list">
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🍝</span>
+                        <div>
+                            <div class="ingredient-name">Pâtes complètes</div>
+                            <div class="ingredient-detail">Poids cuit</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-pates">200 <span>g</span></div>
+                </div>
+
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🐟</span>
+                        <div>
+                            <div class="ingredient-name">Thon en conserve</div>
+                            <div class="ingredient-detail">Au naturel, égoutté</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-thon">100 <span>g</span></div>
+                </div>
+
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🍅</span>
+                        <div>
+                            <div class="ingredient-name">Sauce tomate</div>
+                            <div class="ingredient-detail">Passata ou coulis</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-tomate">120 <span>g</span></div>
+                </div>
+
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🧅</span>
+                        <div>
+                            <div class="ingredient-name">Oignon</div>
+                            <div class="ingredient-detail">Émincé</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-oignon">½ <span>pièce</span></div>
+                </div>
+
+                <div class="ingredient-row" style="background: transparent; padding: 8px 18px;">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🌿</span>
+                        <div>
+                            <div class="ingredient-name">Basilic frais</div>
+                            <div class="ingredient-detail">+ sel, poivre, ail</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" style="color: var(--brown-light); font-size: 16px;">À volonté</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructions -->
+        <section>
+            <h2>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                    </svg>
+                </span>
+                Préparation
+            </h2>
+
+            <div class="steps-list">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Cuire les pâtes</div>
+                        <div class="step-text">Faire bouillir une casserole d'eau salée. Cuire les pâtes selon les instructions du paquet (généralement 10-12 min). Égoutter en gardant un peu d'eau de cuisson.</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Préparer la sauce</div>
+                        <div class="step-text">Pendant ce temps, dans une poêle antiadhésive, faire revenir l'oignon émincé 2-3 min. Ajouter la sauce tomate, une gousse d'ail écrasée, sel et poivre. Laisser mijoter 5 min.</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Ajouter le thon</div>
+                        <div class="step-text">Égoutter le thon et l'émietter dans la sauce. Mélanger délicatement et chauffer 1-2 min.</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Assembler</div>
+                        <div class="step-text">Verser les pâtes dans la poêle, mélanger avec la sauce. Ajouter un peu d'eau de cuisson si besoin. Servir avec du basilic frais ciselé.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <div class="tips-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                    </svg>
+                    Astuce budget
+                </div>
+                <div class="tips-text">
+                    Achète le thon en lot — c'est l'une des sources de protéines les moins chères. Cette recette revient à moins de 3€ par portion. Tu peux aussi ajouter des câpres ou des olives pour varier les saveurs.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Valeurs nutritionnelles pour 100g
+        const nutrition = {
+            pates: { cal: 140, prot: 5, carb: 29, fat: 0.6 }, // poids CUIT (sec ÷ 2.5)
+            thon: { cal: 110, prot: 26, carb: 0, fat: 1 }, // au naturel
+            tomate: { cal: 25, prot: 1, carb: 5, fat: 0.1 }, // passata
+            oignon: { cal: 40, prot: 1, carb: 9, fat: 0.1 }
+        };
+
+        // Ratios de protéines selon le niveau
+        const proteinLevels = {
+            low: 0.20,
+            medium: 0.30,
+            high: 0.40
+        };
+
+        // État actuel
+        let state = {
+            targetCal: 550,
+            proteinLevel: 'medium'
+        };
+
+        // Quantités calculées
+        let quantities = {
+            pates: 200,
+            thon: 100,
+            tomate: 120,
+            oignon: 50
+        };
+
+        function setProteinLevel(level) {
+            state.proteinLevel = level;
+            
+            document.querySelectorAll('.protein-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.protein === level) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            updateRecipe();
+        }
+
+        function updateRecipe() {
+            state.targetCal = parseInt(document.getElementById('calories-slider').value);
+            calculateQuantities();
+            updateDisplay();
+        }
+
+        function calculateQuantities() {
+            const targetCal = state.targetCal;
+            const proteinRatio = proteinLevels[state.proteinLevel];
+            
+            // Protéines cibles en grammes
+            const targetProt = (targetCal * proteinRatio) / 4;
+            
+            // Oignon et tomate : portions relativement fixes (peu caloriques)
+            const oignonG = 50; // demi oignon
+            const tomateG = 120;
+            
+            const oignonCal = (oignonG / 100) * nutrition.oignon.cal;
+            const tomateCal = (tomateG / 100) * nutrition.tomate.cal;
+            const oignonProt = (oignonG / 100) * nutrition.oignon.prot;
+            const tomateProt = (tomateG / 100) * nutrition.tomate.prot;
+            
+            // Calories et protéines restantes
+            let remainingCal = targetCal - oignonCal - tomateCal;
+            let remainingProt = targetProt - oignonProt - tomateProt;
+            
+            remainingCal = Math.max(remainingCal, 200);
+            remainingProt = Math.max(remainingProt, 15);
+            
+            // Le thon est la source principale de protéines (26g/100g)
+            // On calcule le thon pour atteindre ~80% des protéines restantes
+            const protFromThon = remainingProt * 0.80;
+            let thonG = (protFromThon / nutrition.thon.prot) * 100;
+            
+            // Limites min/max pour le thon
+            thonG = Math.max(60, Math.min(thonG, 200));
+            thonG = Math.round(thonG / 5) * 5;
+            
+            const thonCal = (thonG / 100) * nutrition.thon.cal;
+            
+            // Pâtes avec les calories restantes (POIDS CUIT)
+            let calForPates = remainingCal - thonCal;
+            calForPates = Math.max(calForPates, 150);
+            
+            let patesG = (calForPates / nutrition.pates.cal) * 100;
+            patesG = Math.max(120, Math.min(patesG, 400)); // poids cuit : 120g min, 400g max
+            patesG = Math.round(patesG / 10) * 10; // arrondi à 10g pour le cuit
+            
+            // Ajuster la sauce tomate proportionnellement
+            let tomateAdjusted = Math.round((targetCal / 550) * 120 / 10) * 10;
+            tomateAdjusted = Math.max(80, Math.min(tomateAdjusted, 180));
+            
+            quantities = {
+                pates: patesG,
+                thon: thonG,
+                tomate: tomateAdjusted,
+                oignon: oignonG
+            };
+        }
+
+        function calculateMacros() {
+            let totalCal = 0, totalProt = 0, totalCarb = 0, totalFat = 0;
+            
+            // Pâtes
+            totalCal += (quantities.pates / 100) * nutrition.pates.cal;
+            totalProt += (quantities.pates / 100) * nutrition.pates.prot;
+            totalCarb += (quantities.pates / 100) * nutrition.pates.carb;
+            totalFat += (quantities.pates / 100) * nutrition.pates.fat;
+            
+            // Thon
+            totalCal += (quantities.thon / 100) * nutrition.thon.cal;
+            totalProt += (quantities.thon / 100) * nutrition.thon.prot;
+            totalCarb += (quantities.thon / 100) * nutrition.thon.carb;
+            totalFat += (quantities.thon / 100) * nutrition.thon.fat;
+            
+            // Tomate
+            totalCal += (quantities.tomate / 100) * nutrition.tomate.cal;
+            totalProt += (quantities.tomate / 100) * nutrition.tomate.prot;
+            totalCarb += (quantities.tomate / 100) * nutrition.tomate.carb;
+            totalFat += (quantities.tomate / 100) * nutrition.tomate.fat;
+            
+            // Oignon
+            totalCal += (quantities.oignon / 100) * nutrition.oignon.cal;
+            totalProt += (quantities.oignon / 100) * nutrition.oignon.prot;
+            totalCarb += (quantities.oignon / 100) * nutrition.oignon.carb;
+            totalFat += (quantities.oignon / 100) * nutrition.oignon.fat;
+            
+            return {
+                cal: Math.round(totalCal),
+                prot: Math.round(totalProt),
+                carb: Math.round(totalCarb),
+                fat: Math.round(totalFat)
+            };
+        }
+
+        function updateDisplay() {
+            document.getElementById('ing-pates').innerHTML = `${quantities.pates} <span>g</span>`;
+            document.getElementById('ing-thon').innerHTML = `${quantities.thon} <span>g</span>`;
+            document.getElementById('ing-tomate').innerHTML = `${quantities.tomate} <span>g</span>`;
+            
+            // Oignon en demi/entier
+            let oignonDisplay = quantities.oignon <= 50 ? '½' : '1';
+            document.getElementById('ing-oignon').innerHTML = `${oignonDisplay} <span>pièce</span>`;
+            
+            const macros = calculateMacros();
+            
+            document.getElementById('macro-cal').textContent = macros.cal;
+            document.getElementById('macro-prot').innerHTML = `${macros.prot}<span class="macro-unit">g</span>`;
+            document.getElementById('macro-carb').innerHTML = `${macros.carb}<span class="macro-unit">g</span>`;
+            document.getElementById('macro-fat').innerHTML = `${macros.fat}<span class="macro-unit">g</span>`;
+        }
+
+        // Initialisation
+        updateRecipe();
+    </script>
+</body>
+</html>
